@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection
+    match /users/{userId} {
+      // Users can read/write their own document
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // Helpers can read basic info of other users (for alert response)
+      allow read: if request.auth != null
+                  && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.mode == 'helper';
+
+      // Notifications subcollection
+      match /notifications/{notifId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if request.auth != null; // Functions also write here
+      }
+    }
+
+    // Alerts collection
+    match /alerts/{alertId} {
+      // Any authenticated user can read alerts (for helpers)
+      allow read: if request.auth != null;
+
+      // Only the alert creator can create
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid;
+
+      // Updates allowed for:
+      // - Alert owner (cancel)
+      // - Helpers (respond)
+      // - Cloud Functions (via admin SDK, bypasses rules)
+      allow update: if request.auth != null
+                    && (request.auth.uid == resource.data.userId
+                        || request.auth.uid == request.resource.data.responderId);
+    }
+
+    // Countries collection (public read)
+    match /countries/{code} {
+      allow read: if true;
+      allow write: if false; // Admin-only via console
+    }
+  }
+}

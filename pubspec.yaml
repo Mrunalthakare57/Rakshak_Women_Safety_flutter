@@ -1,0 +1,60 @@
+name: women
+description: "Women's Safety App — SOS alerts, helper response, real-time tracking."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Backend (Supabase — free)
+  supabase_flutter: ^2.8.0
+
+  # Maps & Location (OpenStreetMap — free, no API key)
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  geolocator: ^13.0.2
+  geocoding: ^3.0.0
+
+  # Sensors & Hardware
+  sensors_plus: ^7.0.0
+  battery_plus: ^6.2.2
+
+  # Media
+  camera: ^0.11.1
+  flutter_sound: ^9.30.0
+  path_provider: ^2.1.5
+  permission_handler: ^11.4.0
+  image_picker: ^1.1.2
+
+  # Communication
+  url_launcher: ^6.3.1
+
+  # State Management
+  provider: ^6.1.4
+
+  # UI
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.2
+  pin_code_fields: ^8.0.1
+  badges: ^3.1.2
+  shimmer: ^3.0.0
+  intl: ^0.19.0
+  uuid: ^4.5.1
+  connectivity_plus: ^6.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/images/
